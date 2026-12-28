@@ -135,6 +135,12 @@
       <div id="quiz"></div>
     </section>
 
+    <section id="video">
+      <h2>Video pembelajaran</h2>
+      <p>Tekan tombol putar pada video. Koneksi internet diperlukan.</p>
+      <div class="grid" id="videoGrid"></div>
+    </section>
+
     <section id="evaluasi">
       <h2>Evaluasi keterampilan</h2>
       <p>Centang gerakan yang sudah benar. Minta teman atau guru mengamati.</p>
@@ -169,7 +175,7 @@
   <script>
     const pages = [
       ['beranda','Beranda'],['materi','Materi'],['teknik','Teknik dasar'],['latihan','Latihan'],
-      ['kuis','Kuis'],['evaluasi','Evaluasi'],['keselamatan','Keselamatan'],['refleksi','Refleksi'],['tentang','Tentang']
+      ['kuis','Kuis'],['video','Video'],['evaluasi','Evaluasi'],['keselamatan','Keselamatan'],['refleksi','Refleksi'],['tentang','Tentang']
     ];
     const menu=document.querySelector('#menu');
     menu.innerHTML=pages.map(([id,title])=>`<a href="#${id}" data-page="${id}">${title}</a>`).join('');
@@ -258,6 +264,25 @@
       ['Estafet lay-up','Empat sampai enam pemain dan dua bola.','Dribble lalu lay-up bergantian, kemudian tukar barisan.','Target: 10 lay-up dalam 3 menit.']
     ];
     document.querySelector('#drillGrid').innerHTML=drills.map(d=>`<div class="card"><h3>${d[0]}</h3><p><strong>Alat:</strong> ${d[1]}</p><p>${d[2]}</p><p><strong>${d[3]}</strong></p></div>`).join('');
+
+    const videos=[
+      ['Teknik dasar','Dribbling','Dasar menggiring bola','c9MJCQ1iTkU'],
+      ['Teknik dasar','Passing','Chest, bounce, dan overhead pass','jEaL8UnO4ZI'],
+      ['Teknik dasar','Shooting','Cara menembak ke ring','vp44PatpRXs'],
+      ['Teknik dasar','Lay-up kanan','Langkah lay-up dari sisi kanan','zJvrnax_OMg'],
+      ['Latihan','Drill dribbling','Latihan dribbling untuk pemula','8qvCSEG0SIQ'],
+      ['Peraturan','Pelanggaran 3 detik','Penjelasan aturan 3 detik','Z0ASQuEcPOo'],
+      ['Strategi','Man to man','Pertahanan satu lawan satu','wuWE4T1DHCw'],
+      ['Strategi','Serangan lawan zona','Pola serangan sederhana','FESlDVHdK00']
+    ];
+    document.querySelector('#videoGrid').innerHTML=videos.map(v=>`
+      <div class="card">
+        <p class="muted">${v[0]}</p>
+        <h3>${v[1]}</h3>
+        <p>${v[2]}</p>
+        <iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/${v[3]}" title="${v[1]}" allow="fullscreen; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        <p><a href="https://www.youtube.com/watch?v=${v[3]}" target="_blank" rel="noopener">Buka di YouTube</a></p>
+      </div>`).join('');
 
     const quiz=[
       ['Rani sudah berhenti men-dribble. Pilihan yang sah adalah…',['Men-dribble lagi','Pivot lalu mengoper','Berjalan tiga langkah','Menggeser kaki poros'],1,'Setelah dribble berhenti, pemain masih boleh pivot atau mengoper.'],
